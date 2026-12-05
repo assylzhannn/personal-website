@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Асылжан Күнтубай</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<header class="top">
+  <a class="brand" href="#top" data-i18n="name"></a>
+  <nav aria-label="Main" id="nav">
+    <a href="#top" data-i18n="nav.home"></a>
+    <a href="#education" data-i18n="nav.edu"></a>
+    <a href="#portfolio" data-i18n="nav.port"></a>
+    <a href="#interests" data-i18n="nav.int"></a>
+    <a href="#plans" data-i18n="nav.plans"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="kk">ҚАЗ</button><button type="button" data-l="ru">РУС</button><button type="button" data-l="en">ENG</button>
+  </div>
+</header>
+<p id="err" role="alert" hidden></p>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <p data-i18n="hi"></p>
+    <h1 data-i18n="name"></h1>
+    <p class="lead" data-i18n="intro"></p>
+    <p class="row"><a class="btn" href="#portfolio" data-i18n="cta1"></a> <a class="btn" href="#contact" data-i18n="cta2"></a></p>
+    <ul class="links">
+      <li><a href="https://github.com/assylzhannn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/assylzhan-kuntubay-2a8a84341/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a></li>
+    </ul>
+  </div>
+  <figure class="frame">
+    <img src="assets/img/profile.webp" width="220" height="270" alt="" data-i18n-alt="avatarAlt" onerror="this.remove()">
+    <span class="tag a">Data analyst</span><span class="tag b">KBTU</span>
+  </figure>
+</section>
+
+<section class="wrap reveal">
+  <h2 data-i18n="factsT"></h2>
+  <ul class="facts"><li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li></ul>
+</section>
+
+<section class="wrap" id="birthday">
+  <h2 data-x="bdT"></h2>
+  <p class="sub note" data-x="bdSub"></p>
+  <div class="count" id="bdCount" role="timer">
+    <div class="tile"><b id="bd-d">0</b><span data-x="days"></span></div>
+    <div class="tile"><b id="bd-h">00</b><span data-x="hours"></span></div>
+    <div class="tile"><b id="bd-m">00</b><span data-x="mins"></span></div>
+    <div class="tile"><b id="bd-s">00</b><span data-x="secs"></span></div>
+  </div>
+  <p class="party" id="bdMsg" data-x="bdToday" hidden></p>
+</section>
+
+<section class="wrap" id="education">
+  <h2 data-i18n="eduT"></h2>
+  <figure class="polaroid"><img src="assets/img/kbtu-me.webp" width="600" height="600" alt="" data-x-alt="kbtuAlt" loading="lazy" onerror="this.parentNode.remove()"><figcaption>KBTU</figcaption></figure>
+  <ol class="timeline">
+    <li class="reveal"><h3 data-i18n="e1t"></h3><p data-i18n="e1d"></p></li>
+    <li class="reveal"><h3 data-i18n="e2t"></h3><p data-i18n="e2d"></p></li>
+  </ol>
+  <h3 data-i18n="subjT"></h3><p data-i18n="subj"></p>
+  <h3 data-i18n="curT"></h3><p data-i18n="cur"></p>
+</section>
+
+<section class="wrap" id="portfolio">
+  <h2 data-i18n="portT"></h2>
+  <article class="card reveal"><h3>Student Task Manager</h3><p data-i18n="projD"></p><p class="note" data-i18n="projMeta"></p></article>
+  <h3 data-i18n="skillsT"></h3>
+  <p>Python · SQL · C++ · Java · GitHub · PostgreSQL · Power BI · Excel · Google Sheets · Jupyter Notebook</p>
+  <h3 data-i18n="certT"></h3>
+  <ul>
+    <li>Coursera — Power BI for Beginners: Sales Data Exploration</li>
+    <li>Coursera — Introduction to Data Analytics</li>
+    <li>Cisco Networking Academy — Core Generative AI Skills</li>
+    <li>Cisco Networking Academy — Prompt like an Engineer</li>
+    <li>Decodelabs — Virtual internship, Data analyst</li>
+  </ul>
+</section>
+
+<section class="wrap" id="interests">
+  <h2 data-i18n="intT"></h2>
+  <h3 data-i18n="hobT"></h3>
+  <div class="gallery" id="hobbies"></div>
+  <p><button type="button" class="btn" id="musicBtn" aria-pressed="false"></button> <a id="musicFallback" href="https://www.youtube.com/results?search_query=Ninety+One+Tartty" target="_blank" rel="noopener noreferrer" data-i18n="mFallback" hidden></a></p>
+  <div id="musicBox" hidden></div>
+
+  <h3 data-i18n="favT"></h3>
+  <div class="cards" id="cards"></div>
+
+  <h3 data-i18n="achT"></h3>
+  <ul><li data-i18n="a1"></li><li data-i18n="a2"></li><li data-i18n="a3"></li><li data-i18n="a4"></li><li data-i18n="a5"></li></ul>
+
+  <h3 data-i18n="mapT"></h3>
+  <p data-i18n="mapHint"></p>
+  <div class="mapwrap"><ul class="plist" id="plist"></ul><div id="map" role="region" aria-label="World map"></div></div>
+
+  <h3 data-i18n="peaksT"></h3>
+  <p class="note" data-i18n="peaksNote"></p>
+  <div class="peaks" id="peaks"></div>
+</section>
+
+<section class="wrap" id="plans">
+  <h2 data-i18n="plansT"></h2>
+  <ul><li data-i18n="p1"></li><li data-i18n="p2"></li><li data-i18n="p3"></li><li data-i18n="pl.muztau"></li></ul>
+</section>
+
+<section class="wrap" id="contact">
+  <h2 data-i18n="contactT"></h2>
+  <p data-i18n="cLead"></p>
+  <form id="form" novalidate>
+    <label for="fn" data-i18n="fName"></label><input id="fn" autocomplete="name" aria-describedby="en">
+    <p class="ferr" id="en" role="alert"></p>
+    <label for="fe" data-i18n="fEmail"></label><input id="fe" type="email" autocomplete="email" aria-describedby="ee">
+    <p class="ferr" id="ee" role="alert"></p>
+    <label for="fm" data-i18n="fMsg"></label><textarea id="fm" rows="5" aria-describedby="em"></textarea>
+    <p class="ferr" id="em" role="alert"></p>
+    <button class="btn" type="submit" data-i18n="send"></button>
+  </form>
+  <p class="note" data-i18n="priv"></p>
+</section>
+</main>
+<footer class="site note">
+  <p data-i18n="foot"></p>
+  <img class="cat" src="assets/img/cat-sticker.webp" width="130" height="130" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+</footer>
+</body>
+</html>
