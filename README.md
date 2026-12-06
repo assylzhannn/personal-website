@@ -7,6 +7,7 @@ Built for *Software Engineering, Teacher-Supervised Individual Study #01* (KBTU)
 ## Live links
 
 | | URL |
+|---|---|
 | InfinityFree | assylzhan.freehosting.dev |
 | Vercel | https://assylzhantsis.vercel.app |
 | Repository | https://github.com/assylzhannn/personal-website |
